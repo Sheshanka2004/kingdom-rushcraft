@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#172b3a">
+<title>Kingdom Rushcraft — Build • Defend • Explore</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">KR</span><span>KINGDOM <b>RUSHCRAFT</b></span></a>
+  <div class="resources">
+    <div class="resource"><span>🪙</span><b id="gold">500</b></div>
+    <div class="resource"><span>💎</span><b id="gems">25</b></div>
+    <div class="resource"><span>🌲</span><b id="wood">300</b></div>
+  </div>
+  <button id="soundBtn" class="icon-btn" title="Toggle sound">🔊</button>
+</header>
+<main>
+  <section class="game-shell">
+    <div class="game-heading">
+      <div><p class="eyebrow">YOUR KINGDOM • YOUR ADVENTURE</p><h1 id="screenTitle">Build your kingdom</h1><p id="screenSubtitle">Grow your village, train your heroes and defend your Crown.</p></div>
+      <div class="level-pill">🏆 <span id="level">KINGDOM LV. 1</span></div>
+    </div>
+    <nav class="mode-tabs">
+      <button class="mode active" data-mode="village">🏰 Village</button>
+      <button class="mode" data-mode="adventure">⚔️ Adventure</button>
+      <button class="mode" data-mode="army">🛡️ Army</button>
+    </nav>
+    <div class="stage-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Game area"></canvas>
+      <div class="hud" id="villageHud"><span>📍 DRAGON MEADOW</span><span id="villageHint">Select a building below to construct it.</span></div>
+      <div class="hud hidden" id="adventureHud"><span>⚔️ CROWN QUEST</span><span id="questStatus">Defeat the monsters and reach the flag!</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="game-over hidden" id="gameOver"><div class="game-over-card"><div class="big-emoji" id="resultEmoji">🏆</div><h2 id="resultTitle">Victory!</h2><p id="resultText">Your kingdom grows stronger.</p><button id="resultButton" class="primary">Continue</button></div></div>
+    </div>
+    <div class="build-panel" id="buildPanel">
+      <div class="panel-title"><div><b>Build your village</b><small>Choose a structure, then tap an empty tile.</small></div><span class="hint-chip">TAP TO PLACE</span></div>
+      <div class="build-options">
+        <button class="build-card" data-building="cottage"><span>🏠</span><b>Cottage</b><small>100 🪙</small></button>
+        <button class="build-card" data-building="mine"><span>⛏️</span><b>Gold mine</b><small>150 🪙</small></button>
+        <button class="build-card" data-building="lumber"><span>🪓</span><b>Lumber mill</b><small>120 🪙</small></button>
+        <button class="build-card" data-building="tower"><span>🏹</span><b>Archer tower</b><small>180 🪙</small></button>
+        <button class="build-card" data-building="wall"><span>🧱</span><b>Wall</b><small>40 🪙</small></button>
+        <button class="build-card" data-building="barracks"><span>⚔️</span><b>Barracks</b><small>200 🪙</small></button>
+      </div>
+      <div class="panel-foot"><span id="selectionText">No structure selected</span><button id="cancelBuild" class="text-button">Cancel selection</button><button id="collectBtn" class="primary small">Collect income +</button></div>
+    </div>
+    <div class="adventure-panel hidden" id="adventurePanel">
+      <div class="panel-title"><div><b>Enter the wildlands</b><small>Platform through the valley and defeat the monsters.</small></div><span class="hint-chip">SIDE-SCROLL QUEST</span></div>
+      <div class="adventure-actions"><button id="startQuest" class="primary">▶ Start adventure</button><span>Move: A/D or ◀/▶ · Jump: Space / ↑ · Attack: J</span></div>
+      <div class="touch-controls"><button data-control="left">◀</button><button data-control="right">▶</button><button data-control="jump">⬆</button><button data-control="attack">⚔</button></div>
+    </div>
+    <div class="army-panel hidden" id="armyPanel">
+      <div class="panel-title"><div><b>Your heroes</b><small>Train your squad before the next raid.</small></div><span class="hint-chip">TRAINING CAMP</span></div>
+      <div class="hero-grid">
+        <article class="hero-card"><div>🧑‍🚀</div><b>King Rowan</b><small>Balanced fighter · Your main hero</small><button class="secondary" disabled>Always ready</button></article>
+        <article class="hero-card"><div>🏹</div><b>Archer</b><small>Ranged support · Barracks required</small><button class="secondary" id="trainArcher">Train · 80 🪙</button><span id="archerCount">Trained: 0</span></article>
+        <article class="hero-card"><div>🛡️</div><b>Guardian</b><small>Heavy defence · Barracks required</small><button class="secondary" id="trainGuard">Train · 100 🪙</button><span id="guardCount">Trained: 0</span></article>
+      </div>
+    </div>
+    <footer><span>© Kingdom Rushcraft</span><span>Build smart. Fight brave. Protect your Crown.</span><button id="resetGame">Reset game</button></footer>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
